@@ -6,7 +6,7 @@ export const newUser1 = {
     password: faker.internet.password(),
     city: faker.location.city(),
     country:'Ukraine',
-    phoneNumber:'+380' + faker.phone.number('#########'),
+    phoneNumber:'+380' + faker.string.numeric({ length: 9, allowLeadingZeros: false }),
     streetAddress:faker.location.streetAddress(),
     zipCode:faker.location.zipCode(),
 }
