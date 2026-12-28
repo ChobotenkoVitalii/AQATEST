@@ -20,7 +20,7 @@ export const cardData = {
 export const apiDataPost = {
         title: 'Hello World',
         body: 'Test body',
-        UserId: 1,
+        userId: 1,
 }
 export const apiDataPatch = {
         title: 'Hello AQA'
