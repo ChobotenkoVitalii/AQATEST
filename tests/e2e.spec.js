@@ -6,6 +6,7 @@ import {CatalogPage} from '../page-object/Catalog.page';
 import {BascketPage} from '../page-object/Bascket.page';
 import {CheckoutPage} from '../page-object/Checkout.page';
 import {MyAccountPage} from '../page-object/MyAccount.page';
+import {LoginPage} from '../page-object/Login.page';
 
 test.use({...devices['Pixel 9']});
 
@@ -43,6 +44,7 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   const checkoutPage = new CheckoutPage(page);
   const myAccountPage = new MyAccountPage(page);
   const basketPage = new BascketPage(page);
+  const loginPage = new LoginPage(page);
 
   let items;
   
@@ -99,13 +101,22 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   })
   
   await test.step('Verify item list in My Account page', async() => {
-    await expect(myAccountPage.items.first()).toBeVisible();
-    await expect(myAccountPage.items.last()).toBeVisible();
+    await expect(myAccountPage.items).toHaveCount(2);
+    await expect(myAccountPage.items.filter({ hasText: items.firstProduct.name })).toBeVisible();
+    await expect(myAccountPage.items.filter({ hasText: items.secondProduct.name })).toBeVisible();
     await expect(myAccountPage.logoutButton).toBeEnabled();
     await expect(myAccountPage.editButton).toBeEnabled();
   })
   await test.step('Logout', async() => {
     await myAccountPage.logout();
+  })
+
+  await test.step('Verify user is logged out', async() => {
+    await expect(page).toHaveURL('/login');
+    await expect(loginPage.loginBtn).toBeVisible();
+    // The account page must no longer open without a session.
+    await page.goto('/account');
+    await expect(page).toHaveURL('/login');
   })
   })
 })
