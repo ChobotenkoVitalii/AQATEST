@@ -41,7 +41,8 @@ export default defineConfig({
     timeout: 60 * 1000,
     actionTimeout: 10 * 1000,
     navigationTimeout: 10 * 1000,
-    headless: false,
+    /* CI runners have no display, so a headed browser cannot start there. */
+    headless: !!process.env.CI,
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
