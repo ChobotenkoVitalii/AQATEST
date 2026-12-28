@@ -23,17 +23,6 @@ test.describe('e2e: order flow', () => {
     await page.goto('/');
   })
 
-  test.afterEach(async({page,},testinfo)=>{
-    if (testinfo.status !== testinfo.expectedStatus) {
-      console.log(`After Each: Test failed: ${testinfo.title}`);
-
-      await page.screenshot({
-        path:'test-results/${testInfo.titile}-failed.png',
-        fullPage: true,
-      });
-    }
-  })
-
   test.afterAll(async()=>{
     console.log('After all: clean up test data');
   })
