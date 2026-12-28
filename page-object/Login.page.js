@@ -8,6 +8,9 @@ export class LoginPage extends AbstractPage {
         this.loginBtn = page.locator('[id="login-button"]');
         this.catalogTitle = page.locator('[id="catalog-title"]');
     }
+    async waitUntilReady(){
+        await this.loginBtn.waitFor();
+    }
     async login(email, password){
         await this.emailField.fill(email);
         await this.passwordField.fill(password);
