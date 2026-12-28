@@ -1,7 +1,7 @@
 import fs from 'fs';
 
 export default async function globalTeardown() {
-    const filePath = 'data/storageState.json';
+    const filePath = 'playwright/.auth/storageState.json';
 
     console.log('globalTeardown started');
     if (fs.existsSync(filePath)) {

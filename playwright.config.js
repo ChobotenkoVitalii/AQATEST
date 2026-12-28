@@ -62,13 +62,13 @@ export default defineConfig({
       name: 'e2e-tests',
       testMatch: 'e2e.spec.js',
       dependencies: ['setup-ui'],
-      use:{baseURL: process.env.UI_BASE_URL, storageState: 'data/storageState.json'}
+      use:{baseURL: process.env.UI_BASE_URL, storageState: 'playwright/.auth/storageState.json'}
     },
     {
       name: 'visual-regression',
       testMatch: 'visualRegression.spec.js',
       dependencies: ['setup-ui'],
-      use:{baseURL: process.env.UI_BASE_URL, storageState: 'data/storageState.json'}
+      use:{baseURL: process.env.UI_BASE_URL, storageState: 'playwright/.auth/storageState.json'}
     },
     {
       name:'api-tests',
