@@ -64,7 +64,7 @@ export default defineConfig({
       name: 'e2e-tests',
       testMatch: 'e2e.spec.js',
       dependencies: ['setup-ui'],
-      use:{baseURL: process.env.UI_BASE_URL, storageState: 'playwright/.auth/storageState.json'}
+      use:{...devices['Desktop Chrome'], baseURL: process.env.UI_BASE_URL, storageState: 'playwright/.auth/storageState.json'}
     },
     {
       name: 'visual-regression',

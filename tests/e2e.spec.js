@@ -1,4 +1,4 @@
-import {devices, expect, test} from '@playwright/test';
+import {expect, test} from '@playwright/test';
 import {cardData} from '../data/testData';
 
 
@@ -7,8 +7,6 @@ import {BascketPage} from '../page-object/Bascket.page';
 import {CheckoutPage} from '../page-object/Checkout.page';
 import {MyAccountPage} from '../page-object/MyAccount.page';
 import {LoginPage} from '../page-object/Login.page';
-
-test.use({...devices['Pixel 9']});
 
 test.describe('e2e: order flow', () => {
 
@@ -27,7 +25,6 @@ test.describe('e2e: order flow', () => {
     console.log('After all: clean up test data');
   })
 
-test.use({ viewport: { width: 1024, height: 760 } });
 test('Create user, login, order 2 items, payment', async ({ page }) => {
   const catalogPage = new CatalogPage(page);
   const checkoutPage = new CheckoutPage(page);
