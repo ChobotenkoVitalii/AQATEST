@@ -1,4 +1,4 @@
-import {devices, expect, test} from '@playwright/test';
+import {expect, test} from '@playwright/test';
 import {cardData} from '../data/testData';
 
 
@@ -7,8 +7,6 @@ import {BascketPage} from '../page-object/Bascket.page';
 import {CheckoutPage} from '../page-object/Checkout.page';
 import {MyAccountPage} from '../page-object/MyAccount.page';
 import {LoginPage} from '../page-object/Login.page';
-
-test.use({...devices['Pixel 9']});
 
 test.describe('e2e: order flow', () => {
 
@@ -23,22 +21,10 @@ test.describe('e2e: order flow', () => {
     await page.goto('/');
   })
 
-  test.afterEach(async({page,},testinfo)=>{
-    if (testinfo.status !== testinfo.expectedStatus) {
-      console.log(`After Each: Test failed: ${testinfo.title}`);
-
-      await page.screenshot({
-        path:'test-results/${testInfo.titile}-failed.png',
-        fullPage: true,
-      });
-    }
-  })
-
   test.afterAll(async()=>{
     console.log('After all: clean up test data');
   })
 
-test.use({ viewport: { width: 1024, height: 760 } });
 test('Create user, login, order 2 items, payment', async ({ page }) => {
   const catalogPage = new CatalogPage(page);
   const checkoutPage = new CheckoutPage(page);
@@ -47,9 +33,13 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   let items;
-  
+  let expectedTotal;
+
   await test.step('Select 2 items', async() => {
     items = await catalogPage.selectProduct();
+    // Item prices are whole dollars ("$420"), totals end in ".00".
+    const [first, second] = [items.firstProduct, items.secondProduct].map(({ price }) => Number(price.replace(/\D/g, '')));
+    expectedTotal = `$${first + second}.00`;
   })
   
   await test.step('Verify basket count(visible, qty)', async() => {
@@ -69,11 +59,8 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   })
 
   await test.step('Verify total price', async() => {
-    const firstProductPriceNumber = Number((await basketPage.firstItemPrice.innerText()).replace(/\D/g, ''));
-    const secondProductPriceNumber = Number((await basketPage.secondItemPrice.innerText()).replace(/\D/g, ''));
-    const totalNumber = parseInt((await basketPage.totalValue.innerText()).replace(/[^\d.]/g, ''),10);
-    expect(totalNumber).toBe(firstProductPriceNumber + secondProductPriceNumber);
-  })  
+    await expect(basketPage.totalValue).toHaveText(`Total: ${expectedTotal}`);
+  })
   
   await test.step('Go to checkout page', async() => {
     await basketPage.goToCheckoutPage();
@@ -94,10 +81,7 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   })
   
   await test.step('Verify total amount in My Account page', async() => {
-    const totalPrice = Number(items.firstProduct.price.replace(/\D/g, '')) + Number(items.secondProduct.price.replace(/\D/g, ''));
-    console.log(totalPrice);
-    const totalAmountFiledNumber = parseInt((await myAccountPage.totalAmountFiled.innerText()).replace(/[^\d.]/g, ''), 10);
-    expect(totalAmountFiledNumber).toBe(totalPrice);
+    await expect(myAccountPage.totalAmountFiled).toHaveText(`Total Amount: ${expectedTotal}`);
   })
   
   await test.step('Verify item list in My Account page', async() => {
