@@ -5,16 +5,17 @@
   "main": "index.js",
   "scripts": {
     "ui-e2e": "npx playwright test --project=e2e-tests",
-    "api": "npx playwright test --project=api-tests"
+    "api": "npx playwright test --project=api-tests",
+    "visual-regression": "npx playwright test --project=visual-regression"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
+    "@playwright/test": "^1.65.0",
     "@types/node": "^26.1.1",
-    "eslint": "^10.8.1"
+    "eslint": "^9.39.5"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
