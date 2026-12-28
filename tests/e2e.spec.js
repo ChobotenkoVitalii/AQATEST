@@ -99,8 +99,9 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   })
   
   await test.step('Verify item list in My Account page', async() => {
-    await expect(myAccountPage.items.first()).toBeVisible();
-    await expect(myAccountPage.items.last()).toBeVisible();
+    await expect(myAccountPage.items).toHaveCount(2);
+    await expect(myAccountPage.items.filter({ hasText: items.firstProduct.name })).toBeVisible();
+    await expect(myAccountPage.items.filter({ hasText: items.secondProduct.name })).toBeVisible();
     await expect(myAccountPage.logoutButton).toBeEnabled();
     await expect(myAccountPage.editButton).toBeEnabled();
   })
