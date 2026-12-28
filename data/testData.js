@@ -2,7 +2,8 @@ import {faker} from '@faker-js/faker';
 export const newUser1 = {
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
-    email: faker.internet.email(),
+    // example.com is reserved for tests, so no real mailbox can receive anything.
+    email: faker.internet.email({ provider: 'example.com' }),
     password: faker.internet.password(),
     city: faker.location.city(),
     country:'Ukraine',
