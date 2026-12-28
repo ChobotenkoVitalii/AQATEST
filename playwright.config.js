@@ -18,6 +18,8 @@ export default defineConfig({
   snapshotDir:'./data/',
   testDir: './tests',
   globalTeardown: './global-teardown.js',
+  /* Time limit for one whole test. It has no effect inside `use`. */
+  timeout: 60 * 1000,
   /* Run tests in files in parallel */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -38,7 +40,6 @@ export default defineConfig({
       longitude: 0.1278,
     },
     permissions: ['geolocation'],
-    timeout: 60 * 1000,
     actionTimeout: 10 * 1000,
     navigationTimeout: 10 * 1000,
     /* CI runners have no display, so a headed browser cannot start there. */
