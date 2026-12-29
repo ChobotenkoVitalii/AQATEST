@@ -6,7 +6,7 @@ test.setTimeout(120*1000);
 
 const screenshotDefaults = {
     fullPage: true,
-    animation: 'disabled',
+    animations: 'disabled',
 };
 
 test.describe('Snapshots testing', () => {
@@ -18,6 +18,7 @@ test.describe('Snapshots testing', () => {
             maxDiffPixels: 100,
         });
     });
+
     test('Catalog page - visualRegression', async({page})=>{
         const catalogPage = new CatalogPage(page);
         await catalogPage.openPage('/');

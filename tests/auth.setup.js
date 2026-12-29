@@ -1,7 +1,7 @@
-const{test} = require('@playwright/test');
-const {newUser1} = require('../data/testData');
-const {RegisterPage} = require('../page-object/Register.page');
-const {LoginPage} = require('../page-object/Login.page');
+import {test} from '@playwright/test';
+import {newUser1} from '../data/testData';
+import {RegisterPage} from '../page-object/Register.page';
+import {LoginPage} from '../page-object/Login.page';
 
 
 test('setup:login and save storage state', async ({ page, context }) => {
@@ -20,6 +20,7 @@ test('setup:login and save storage state', async ({ page, context }) => {
         await test.step('Login with created user', async() => {
         await loginPage.login(newUser1.email, newUser1.password);
       })
+
         await test.step('Save storage state', async() => {
         await context.storageState({ path: 'playwright/.auth/storageState.json' });
     })

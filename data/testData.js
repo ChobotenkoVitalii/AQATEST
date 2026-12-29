@@ -12,6 +12,12 @@ export const newUser1 = {
     zipCode:faker.location.zipCode(),
 }
 
+// Ids the shop puts in its element ids, such as "product-add-5" and "cart-item-name-5".
+export const productIds = {
+    tablet: 5,
+    coffeeMachine: 6,
+}
+
 export const cardData = {
     cardNumber:process.env.CARD_NUMBER,
     cardDate:process.env.CARD_DATE,

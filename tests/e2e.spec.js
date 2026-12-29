@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {cardData} from '../data/testData';
+import {cardData, productIds} from '../data/testData';
 
 
 import {CatalogPage} from '../page-object/Catalog.page';
@@ -10,36 +10,30 @@ import {LoginPage} from '../page-object/Login.page';
 
 test.describe('e2e: order flow', () => {
 
-  test.beforeAll(async()=>{
-    console.log('Before all: prepare test data');
-    console.log('Before all: generate users');
-    console.log('Before all: ready');
-  })
-
   test.beforeEach(async({page})=>{
-    console.log('Before Each: open catalog page');
     await page.goto('/');
   })
 
-  test.afterAll(async()=>{
-    console.log('After all: clean up test data');
-  })
-
-test('Create user, login, order 2 items, payment', async ({ page }) => {
+// Registration and login happen in auth.setup.js.
+test('Order two items, pay and log out', async ({ page }) => {
   const catalogPage = new CatalogPage(page);
   const checkoutPage = new CheckoutPage(page);
   const myAccountPage = new MyAccountPage(page);
   const basketPage = new BascketPage(page);
   const loginPage = new LoginPage(page);
 
-  let items;
+  let tablet;
+  let coffeeMachine;
   let expectedTotal;
 
-  await test.step('Select 2 items', async() => {
-    items = await catalogPage.selectProduct();
+  await test.step('Add tablet and coffee machine to the cart', async() => {
+    tablet = await catalogPage.getProductInfo(productIds.tablet);
+    coffeeMachine = await catalogPage.getProductInfo(productIds.coffeeMachine);
+    await catalogPage.addToCart(productIds.tablet);
+    await catalogPage.addToCart(productIds.coffeeMachine);
     // Item prices are whole dollars ("$420"), totals end in ".00".
-    const [first, second] = [items.firstProduct, items.secondProduct].map(({ price }) => Number(price.replace(/\D/g, '')));
-    expectedTotal = `$${first + second}.00`;
+    const [tabletPrice, coffeeMachinePrice] = [tablet, coffeeMachine].map(({ price }) => Number(price.replace(/\D/g, '')));
+    expectedTotal = `$${tabletPrice + coffeeMachinePrice}.00`;
   })
   
   await test.step('Verify basket count(visible, qty)', async() => {
@@ -52,10 +46,10 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   })
   
   await test.step('Verify product details in basket', async() => {
-    await expect(basketPage.firstProductItem).toHaveText(items.secondProduct.name);
-    await expect(basketPage.secondProductItem).toHaveText(items.firstProduct.name);
-    await expect(basketPage.firstItemPrice).toHaveText(items.secondProduct.price);
-    await expect(basketPage.secondItemPrice).toHaveText(items.firstProduct.price);
+    await expect(basketPage.itemName(productIds.tablet)).toHaveText(tablet.name);
+    await expect(basketPage.itemPrice(productIds.tablet)).toHaveText(tablet.price);
+    await expect(basketPage.itemName(productIds.coffeeMachine)).toHaveText(coffeeMachine.name);
+    await expect(basketPage.itemPrice(productIds.coffeeMachine)).toHaveText(coffeeMachine.price);
   })
 
   await test.step('Verify total price', async() => {
@@ -66,11 +60,16 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
     await basketPage.goToCheckoutPage();
   })
   
+  await test.step('Verify total payment on checkout page', async() => {
+    // The page shows $0.00 for its first second, and paying then saves an empty order.
+    await expect(checkoutPage.totalPayment).toHaveText(`Total Payment: ${expectedTotal}`);
+  })
+
   await test.step('Fill payment data and submit payment', async() => {
     await checkoutPage.fillPaymentData(cardData.cardNumber, cardData.cardDate, cardData.cardCvv); 
   })
   
-  await test.step('Verify succesfull order', async() => {
+  await test.step('Verify successful order', async() => {
     await expect(checkoutPage.successOrder).toBeVisible({timeout: 8000});
     await expect(checkoutPage.page).toHaveURL('/checkout');
   })
@@ -86,11 +85,12 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
   
   await test.step('Verify item list in My Account page', async() => {
     await expect(myAccountPage.items).toHaveCount(2);
-    await expect(myAccountPage.items.filter({ hasText: items.firstProduct.name })).toBeVisible();
-    await expect(myAccountPage.items.filter({ hasText: items.secondProduct.name })).toBeVisible();
+    await expect(myAccountPage.items.filter({ hasText: tablet.name })).toBeVisible();
+    await expect(myAccountPage.items.filter({ hasText: coffeeMachine.name })).toBeVisible();
     await expect(myAccountPage.logoutButton).toBeEnabled();
     await expect(myAccountPage.editButton).toBeEnabled();
   })
+
   await test.step('Logout', async() => {
     await myAccountPage.logout();
   })

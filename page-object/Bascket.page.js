@@ -1,24 +1,25 @@
-const{AbstractPage} = require('./Abstract.page');
+import {AbstractPage} from './Abstract.page';
 
 export class BascketPage extends AbstractPage {
-    constructor(page, productInfo) {
+    constructor(page) {
         super(page);
-        this.firstProductItem = page.locator('[id="cart-item-name-6"]');
-        this.secondProductItem = page.locator('[id="cart-item-name-5"]');
-
-        this.firstItemPrice = page.locator('[id="cart-item-price-6"]');
-        this.secondItemPrice = page.locator('[id="cart-item-price-5"]');
-
         this.totalValue = page.locator('[id="cart-total"]');
         this.checkoutButton = page.locator('[id="cart-checkout-button"]');
-        
-        this.removeFirstItemButton = page.locator('[id="cart-item-decrease-6"]');
-        this.addFirstItemButton = page.locator('[id="cart-item-increase-6"]');
     }
-  
+    itemName(productId){
+        return this.page.locator(`[id="cart-item-name-${productId}"]`);
+    }
+    itemPrice(productId){
+        return this.page.locator(`[id="cart-item-price-${productId}"]`);
+    }
+    decreaseButton(productId){
+        return this.page.locator(`[id="cart-item-decrease-${productId}"]`);
+    }
+    increaseButton(productId){
+        return this.page.locator(`[id="cart-item-increase-${productId}"]`);
+    }
     async goToCheckoutPage(){
         await this.checkoutButton.click();
         await this.page.waitForURL('/checkout');
-        }
-
     }
+}

@@ -1,4 +1,4 @@
-exports.AbstractPage = class AbstractPage {
+export class AbstractPage {
     constructor(page) {
         this.page = page;
     }

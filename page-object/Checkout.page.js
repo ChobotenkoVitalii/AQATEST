@@ -1,9 +1,10 @@
-const {AbstractPage} = require('./Abstract.page');
+import {AbstractPage} from './Abstract.page';
 
 export class CheckoutPage extends AbstractPage {
     constructor(page){
         super(page);
         this.cardNumberField = page.getByPlaceholder('Card Number (16 digits)');
+        this.totalPayment = page.getByText('Total Payment:');
         this.payNowBtn = page.getByRole('button', {name:'Pay Now'});
         this.cardDate = page.getByPlaceholder('MM/YY');
         this.cardCVV = page.getByPlaceholder('CVV (3 digits)');
@@ -12,7 +13,7 @@ export class CheckoutPage extends AbstractPage {
 
     }   
     async fillPaymentData(cardNumber, cardDate, cardCvv){
-    await this.cardNumberField.type(cardNumber,{delay:100});
+    await this.cardNumberField.fill(cardNumber);
     await this.cardNumberField.press('Enter');
     await this.cardDate.fill(cardDate);
     await this.cardCVV.fill(cardCvv);
