@@ -13,6 +13,7 @@ test.describe('Api project', () => {
             body: expect.any(String),
         });
     })
+
     test('Post post',async({request}) => {
         const response = await request.post('/posts', {
             data: apiDataPost
@@ -21,6 +22,7 @@ test.describe('Api project', () => {
         const body = await response.json();
         expect(body).toEqual({ ...apiDataPost, id: expect.any(Number) });
     })
+
     test('Patch post',async({request}) => {
         const response = await request.patch('/posts/1', {
             data: apiDataPatch

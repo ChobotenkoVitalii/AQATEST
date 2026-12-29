@@ -90,6 +90,7 @@ test('Order two items, pay and log out', async ({ page }) => {
     await expect(myAccountPage.logoutButton).toBeEnabled();
     await expect(myAccountPage.editButton).toBeEnabled();
   })
+
   await test.step('Logout', async() => {
     await myAccountPage.logout();
   })

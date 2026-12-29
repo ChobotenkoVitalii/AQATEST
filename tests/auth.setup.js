@@ -20,6 +20,7 @@ test('setup:login and save storage state', async ({ page, context }) => {
         await test.step('Login with created user', async() => {
         await loginPage.login(newUser1.email, newUser1.password);
       })
+
         await test.step('Save storage state', async() => {
         await context.storageState({ path: 'playwright/.auth/storageState.json' });
     })

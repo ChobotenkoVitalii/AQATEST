@@ -18,6 +18,7 @@ test.describe('Snapshots testing', () => {
             maxDiffPixels: 100,
         });
     });
+
     test('Catalog page - visualRegression', async({page})=>{
         const catalogPage = new CatalogPage(page);
         await catalogPage.openPage('/');
