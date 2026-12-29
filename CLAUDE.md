@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Playwright UI mode: `npx playwright test --ui`
 - View the last HTML report: `npx playwright show-report`
 
-ESLint is configured in `eslint.config.mjs`: its recommended rules, `eslint-plugin-playwright` for `tests/` and `page-object/`, and a rule that rejects importing `expect` in a page object. It is not run in CI.
+ESLint is configured in `eslint.config.mjs`: its recommended rules, `eslint-plugin-playwright` for `tests/` and `page-object/`, and a rule that rejects importing `expect` in a page object. CI runs it with `--max-warnings 0`, so warnings fail there too.
 
 Requires a `.env` file (gitignored; loaded by `playwright.config.js` via `dotenv`) with `UI_BASE_URL`, `API_BASE_URL`, `CARD_NUMBER`, and `CARD_DATE`. The first two feed each project's `baseURL`; the card values are read in `data/testData.js`.
 
@@ -58,6 +58,6 @@ Because specs and page objects use relative URLs (`page.goto('/login')`, `waitFo
 
 **Price formatting gotcha**: individual item/catalog prices render as whole dollars with no decimal (e.g. `"$420"`), but aggregate totals (`cart-total`, the My Account order total) render with a trailing `.00`. Parse only per-item prices, with `.replace(/\D/g, '')`. Don't parse totals: build the expected text from the item prices and compare it with a retrying `toHaveText()` (`"Total: $990.00"` in the basket, `"Total Payment: $990.00"` at checkout, `"Total Amount: $990.00"` in My Account). The digit-only regex on a total silently inflates it 100x (`"$990.00"` → `99000`) instead of erroring.
 
-**CI**: `.github/workflows/playwright.yml` runs two jobs on push/PR to `main`/`master` (ubuntu-latest), `npm run ui-e2e` and `npm run api`, and each uploads the HTML report. `UI_BASE_URL`/`API_BASE_URL`/`CARD_*` come from GitHub Secrets; `CARD_NUMBER` must be a published test card because typed values end up in the report. Browsers run headless when `CI` is set and headed locally. The visual-regression project is not run in CI: its baselines were taken in a visible browser window on Windows, so it also fails locally with `CI=true`.
+**CI**: `.github/workflows/playwright.yml` runs three jobs on push/PR to `main`/`master` (ubuntu-latest): `npm run lint`, `npm run ui-e2e` and `npm run api`. The two test jobs upload their HTML reports. `UI_BASE_URL`/`API_BASE_URL`/`CARD_*` come from GitHub Secrets; `CARD_NUMBER` must be a published test card because typed values end up in the report. Browsers run headless when `CI` is set and headed locally. The visual-regression project is not run in CI: its baselines were taken in a visible browser window on Windows, so it also fails locally with `CI=true`.
 
 **Naming note**: the basket page object is `page-object/Bascket.page.js` / `BascketPage` (misspelled, not "Basket"), as are `fillRegistrrationFrom` and the `totalAmountFiled` locator — keep these exact spellings when referencing them.
