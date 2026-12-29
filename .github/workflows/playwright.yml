@@ -35,8 +35,10 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
+    # No --with-deps: the runner already has the libraries Chromium needs, and the
+    # Ubuntu mirror sometimes takes minutes. Add it back if the browser stops starting.
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps chromium
+      run: npx playwright install chromium
     - name: Run E2E
       run: npm run ui-e2e
     - uses: actions/upload-artifact@v7
