@@ -10,22 +10,12 @@ import {LoginPage} from '../page-object/Login.page';
 
 test.describe('e2e: order flow', () => {
 
-  test.beforeAll(async()=>{
-    console.log('Before all: prepare test data');
-    console.log('Before all: generate users');
-    console.log('Before all: ready');
-  })
-
   test.beforeEach(async({page})=>{
-    console.log('Before Each: open catalog page');
     await page.goto('/');
   })
 
-  test.afterAll(async()=>{
-    console.log('After all: clean up test data');
-  })
-
-test('Create user, login, order 2 items, payment', async ({ page }) => {
+// Registration and login happen in auth.setup.js.
+test('Order two items, pay and log out', async ({ page }) => {
   const catalogPage = new CatalogPage(page);
   const checkoutPage = new CheckoutPage(page);
   const myAccountPage = new MyAccountPage(page);
@@ -70,11 +60,16 @@ test('Create user, login, order 2 items, payment', async ({ page }) => {
     await basketPage.goToCheckoutPage();
   })
   
+  await test.step('Verify total payment on checkout page', async() => {
+    // The page shows $0.00 for its first second, and paying then saves an empty order.
+    await expect(checkoutPage.totalPayment).toHaveText(`Total Payment: ${expectedTotal}`);
+  })
+
   await test.step('Fill payment data and submit payment', async() => {
     await checkoutPage.fillPaymentData(cardData.cardNumber, cardData.cardDate, cardData.cardCvv); 
   })
   
-  await test.step('Verify succesfull order', async() => {
+  await test.step('Verify successful order', async() => {
     await expect(checkoutPage.successOrder).toBeVisible({timeout: 8000});
     await expect(checkoutPage.page).toHaveURL('/checkout');
   })

@@ -6,7 +6,7 @@ test.setTimeout(120*1000);
 
 const screenshotDefaults = {
     fullPage: true,
-    animation: 'disabled',
+    animations: 'disabled',
 };
 
 test.describe('Snapshots testing', () => {
