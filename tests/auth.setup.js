@@ -1,7 +1,7 @@
-const{test} = require('@playwright/test');
-const {newUser1} = require('../data/testData');
-const {RegisterPage} = require('../page-object/Register.page');
-const {LoginPage} = require('../page-object/Login.page');
+import {test} from '@playwright/test';
+import {newUser1} from '../data/testData';
+import {RegisterPage} from '../page-object/Register.page';
+import {LoginPage} from '../page-object/Login.page';
 
 
 test('setup:login and save storage state', async ({ page, context }) => {

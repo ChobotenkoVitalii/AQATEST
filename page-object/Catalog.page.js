@@ -1,4 +1,4 @@
-const {AbstractPage} = require('./Abstract.page');
+import {AbstractPage} from './Abstract.page';
 
 export class CatalogPage extends AbstractPage {
     constructor(page) {
