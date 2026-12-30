@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "ui-e2e": "npx playwright test --project=e2e-tests",
-    "api": "npx playwright test --project=api-tests",
+    "api": "npx playwright test --project=api-tests --project=api-negative --project=api-security",
     "visual-regression": "npx playwright test --project=visual-regression",
     "lint": "eslint ."
   },
@@ -18,7 +18,8 @@
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.1.1",
     "eslint": "^9.39.5",
-    "eslint-plugin-playwright": "^2.12.3"
+    "eslint-plugin-playwright": "^2.12.3",
+    "zod": "^4.6.7"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",

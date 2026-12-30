@@ -4,14 +4,16 @@
 
 This project shows how I design and write automated tests. It covers a [demo shop](https://aqa-app.vercel.app) in the browser. The shop has no backend, so the API tests use a separate public service, [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
-**Built with:** Playwright, JavaScript, GitHub Actions, ESLint, Faker
+**Built with:** Playwright, JavaScript, GitHub Actions, ESLint, Faker, Zod
 
 ## What is tested
 
 | Type | What it checks |
 |---|---|
 | **E2E** | A logged-in customer adds two products to the basket, pays, finds the order in their account and logs out. Names and prices are compared with the catalog, and the total is checked in the basket, at checkout and in the account. |
-| **API** | `GET`, `POST` and `PATCH` requests: the status code and the whole response body. |
+| **API** | All six resources against a strict schema, the links between them, filters, paging, and creating, replacing, changing and deleting posts. |
+| **API: invalid requests** | Broken JSON, wrong data types and missing posts. |
+| **API: security** | Error details, access from other websites, HTTPS, unknown fields and response headers. |
 | **Visual** | Screenshots of the login and catalog pages, compared with approved images. |
 
 ## Design decisions
@@ -22,6 +24,8 @@ This project shows how I design and write automated tests. It covers a [demo sho
 - **No fixed waits.** Tests wait for the content they need, which makes them faster and more stable than pausing for a set time.
 - **Settings outside the code.** Addresses and card data come from environment variables, and from GitHub Secrets in CI.
 - **Separate CI jobs.** The linter, E2E and API tests run in parallel, so it is clear at once which part failed.
+
+- **Known API faults are expected failures.** JSONPlaceholder accepts many requests it should reject. These tests describe the correct behaviour and are marked with `test.fail()`, so they show an `x` in the list but don't break the run. If the API is fixed, the run fails and points to the test to update.
 
 ## A bug these tests helped find
 
@@ -52,7 +56,8 @@ You need a current LTS version of [Node.js](https://nodejs.org).
    | Command | What it runs |
    |---|---|
    | `npm run ui-e2e` | E2E test |
-   | `npm run api` | API tests |
+   | `npm run api` | All API tests |
+   | `npx playwright test --project=api-security` | One API group: `api-tests`, `api-negative` or `api-security` |
    | `npm run visual-regression` | Visual tests (Windows only) |
    | `npm run lint` | Code check with ESLint |
    | `npx playwright show-report` | Opens the report of the last run |
@@ -66,7 +71,8 @@ The approved screenshots were taken on Windows with a visible browser window. Ot
 ```text
 tests/                Test files and the login setup
 page-object/          One class per page: its elements and actions
-data/                 Test data and approved screenshots
+api-client/           Requests to the API
+data/                 Test data, API schemas and approved screenshots
 .github/workflows/    CI configuration
 playwright.config.js  Test projects, timeouts and reports
 eslint.config.mjs     Code rules
