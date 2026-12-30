@@ -76,6 +76,16 @@ export default defineConfig({
       name:'api-tests',
       testMatch:'api.spec.js',
       use:{baseURL: process.env.API_BASE_URL}
+    },
+    {
+      name:'api-negative',
+      testMatch:'apiNegative.spec.js',
+      use:{baseURL: process.env.API_BASE_URL}
+    },
+    {
+      name:'api-security',
+      testMatch:'apiSecurity.spec.js',
+      use:{baseURL: process.env.API_BASE_URL}
     }
     // {
     //   name: 'firefox',

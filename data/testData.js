@@ -23,11 +23,13 @@ export const cardData = {
     cardDate:process.env.CARD_DATE,
     cardCvv:faker.finance.creditCardCVV(),
 }
-export const apiDataPost = {
-        title: 'Hello World',
-        body: 'Test body',
-        userId: 1,
-}
-export const apiDataPatch = {
-        title: 'Hello AQA'
+
+// A valid post with random content. Pass the fields that matter for the test.
+export function buildPost(overrides = {}) {
+    return {
+        title: faker.lorem.sentence(),
+        body: faker.lorem.paragraph(),
+        userId: faker.number.int({ min: 1, max: 10 }),
+        ...overrides,
+    };
 }
