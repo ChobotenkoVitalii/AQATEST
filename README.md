@@ -2,7 +2,9 @@
 
 [![Playwright Tests](https://github.com/ChobotenkoVitalii/AQATEST/actions/workflows/playwright.yml/badge.svg)](https://github.com/ChobotenkoVitalii/AQATEST/actions/workflows/playwright.yml)
 
-This project shows how I design and write automated tests. It covers a [demo shop](https://aqa-app.vercel.app) in the browser. The shop has no backend, so the API tests use a separate public service, [JSONPlaceholder](https://jsonplaceholder.typicode.com).
+This is a Playwright (JavaScript) test automation project, built AI-first with [Claude](https://claude.com/claude-code) as a coding assistant. It applies test automation and coding best practices.
+
+The tests cover a [demo shop](https://aqa-app.vercel.app) in the browser. The shop has no backend, so the API tests use a separate public service, [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
 **Built with:** Playwright, JavaScript, GitHub Actions, ESLint, Faker, Zod
 
